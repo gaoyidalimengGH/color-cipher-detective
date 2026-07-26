@@ -1,0 +1,11 @@
+{
+  "name": "彩码侦探",
+  "short_name": "彩码侦探",
+  "description": "颜色逻辑解密游戏",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f4eb",
+  "theme_color": "#f8f4eb"
+}

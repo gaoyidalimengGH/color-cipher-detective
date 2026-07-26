@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+    <meta name="theme-color" content="#f8f4eb" />
+    <meta name="description" content="根据颜色与位置提示，在八次机会内破解隐藏色码。" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="彩码侦探" />
+    <title>彩码侦探｜颜色解密游戏</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">C</span><span>彩码侦探</span></div>
+      <div class="header-actions">
+        <span id="win-count" class="win-count">胜场 0</span>
+        <button id="rules-open" class="icon-button" aria-label="查看玩法">?</button>
+      </div>
+    </header>
+
+    <main class="game-shell">
+      <section class="intro">
+        <p class="eyebrow">COLOR CIPHER</p>
+        <h1>破解隐藏色码</h1>
+        <p>你有 8 次机会，找出正确的颜色与顺序。</p>
+      </section>
+
+      <section class="secret-card" aria-label="隐藏密码">
+        <span id="secret-label" class="secret-label">隐藏色码</span>
+        <div id="secret-dots" class="secret-dots"></div>
+      </section>
+
+      <section class="board" aria-label="猜测记录">
+        <div class="board-header"><span>猜测记录</span><span id="guess-count">0 / 8</span></div>
+        <div id="rows" class="rows"></div>
+      </section>
+
+      <section id="controls" class="controls">
+        <p><span>选择颜色</span><span id="pick-count">0/4</span></p>
+        <div id="palette" class="palette"></div>
+        <div class="control-buttons">
+          <button id="undo" class="secondary-button" disabled>撤回</button>
+          <button id="submit" class="primary-button" disabled>提交猜测</button>
+        </div>
+      </section>
+
+      <section id="result" class="result-card" hidden>
+        <span id="result-icon" class="result-icon">✓</span>
+        <div>
+          <h2 id="result-title">解密成功！</h2>
+          <p id="result-copy"></p>
+        </div>
+        <button id="again" class="primary-button">再来一局</button>
+      </section>
+    </main>
+
+    <div id="modal-backdrop" class="modal-backdrop" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+        <button id="rules-close" class="modal-close" aria-label="关闭">×</button>
+        <p class="eyebrow">HOW TO PLAY</p>
+        <h2 id="rules-title">怎么玩</h2>
+        <p>依次选择 4 个颜色并提交。颜色可以重复，每轮提示会告诉你距离答案还有多远。</p>
+        <div class="rule">
+          <span class="pin exact"></span>
+          <div><strong>颜色与位置都正确</strong><small>一个实心深色提示点</small></div>
+        </div>
+        <div class="rule">
+          <span class="pin misplaced"></span>
+          <div><strong>颜色正确，位置错误</strong><small>一个空心提示点</small></div>
+        </div>
+        <p class="tip">提示点的顺序与颜色位置无关，需要结合多轮结果推理。</p>
+        <button id="rules-ok" class="primary-button full-button">明白了</button>
+      </section>
+    </div>
+
+    <script src="./game.js"></script>
+  </body>
+</html>

@@ -1,0 +1,213 @@
+:root {
+  --ink: #27251f;
+  --muted: #7c766a;
+  --paper: #f8f4eb;
+  --card: #fffdf8;
+  --line: #e6dfd2;
+  --accent: #df5f4d;
+  --accent-dark: #bd4536;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--paper); }
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 12%, rgba(247,191,69,.14), transparent 25rem),
+    radial-gradient(circle at 90% 70%, rgba(77,157,224,.10), transparent 30rem),
+    var(--paper);
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+}
+
+button { font: inherit; }
+button:focus-visible { outline: 3px solid rgba(77,157,224,.48); outline-offset: 3px; }
+
+.topbar {
+  height: 72px;
+  padding: 0 max(24px, calc((100vw - 1040px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(39,37,31,.09);
+  background: rgba(248,244,235,.82);
+  backdrop-filter: blur(14px);
+}
+
+.brand, .header-actions { display: flex; align-items: center; gap: 11px; }
+.brand { font-size: 18px; font-weight: 800; letter-spacing: .04em; }
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: #fff;
+  background: var(--accent);
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,.12);
+  font: italic 22px Georgia, serif;
+}
+.win-count { color: var(--muted); font-size: 14px; font-weight: 700; }
+.icon-button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--card);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.game-shell { width: min(680px, calc(100% - 32px)); margin: auto; padding: 44px 0 60px; }
+.intro { margin-bottom: 24px; text-align: center; }
+.eyebrow { margin: 0 0 7px; color: var(--accent); font-size: 11px; font-weight: 900; letter-spacing: .22em; }
+.intro h1 { margin: 0; font: 800 clamp(34px,7vw,50px)/1.12 Georgia, "Songti SC", serif; }
+.intro > p:last-child { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
+
+.secret-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding: 17px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255,253,248,.74);
+}
+.secret-label { color: var(--muted); font-size: 13px; font-weight: 800; letter-spacing: .08em; }
+.secret-dots, .row-dots { display: flex; align-items: center; gap: 12px; }
+.secret-dot, .dot {
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 2px solid rgba(39,37,31,.07);
+  border-radius: 50%;
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,.12), 0 2px 4px rgba(39,37,31,.08);
+}
+.secret-dot {
+  color: white;
+  background: #393832;
+  border-color: #393832;
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,.24);
+  font: bold 16px Georgia, serif;
+}
+.dot-empty { background: transparent; border: 2px dashed #d6cfc2; box-shadow: none; }
+
+.board {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: 0 18px 55px rgba(65,54,32,.08);
+}
+.board-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 20px;
+  color: var(--muted);
+  background: #f1eadf;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+.guess-row {
+  min-height: 62px;
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 19px;
+  border-top: 1px solid #eee8dc;
+}
+.guess-row:first-child { border-top: 0; }
+.row-number { color: #aaa294; font-size: 12px; font-weight: 800; }
+.active-row { background: #fff9ed; box-shadow: inset 4px 0 var(--accent); }
+.muted-row { opacity: .54; }
+.feedback { width: 42px; display: grid; grid-template-columns: repeat(2,9px); justify-content: end; gap: 5px; }
+.pin { width: 9px; height: 9px; border: 1.5px solid #e3ded4; border-radius: 50%; background: #e3ded4; }
+.pin.exact { border-color: #37352f; background: #37352f; }
+.pin.misplaced { border-color: #37352f; background: white; }
+.turn-tag { padding: 5px 8px; border-radius: 99px; color: var(--accent-dark); background: #fce2d8; font-size: 10px; font-weight: 900; }
+
+.controls { padding: 25px 4px 0; }
+.controls > p { display: flex; justify-content: space-between; margin: 0 0 13px; color: var(--muted); font-size: 13px; font-weight: 800; }
+.palette { display: grid; grid-template-columns: repeat(6,1fr); gap: 13px; margin-bottom: 20px; }
+.color-button {
+  width: 100%;
+  max-width: 54px;
+  aspect-ratio: 1;
+  justify-self: center;
+  border: 3px solid rgba(255,255,255,.8);
+  border-radius: 50%;
+  box-shadow: inset 0 -5px 0 rgba(0,0,0,.13), 0 3px 8px rgba(39,37,31,.14);
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.color-button:hover { transform: translateY(-3px); box-shadow: inset 0 -5px 0 rgba(0,0,0,.13), 0 7px 13px rgba(39,37,31,.18); }
+.color-button:active { transform: translateY(1px) scale(.96); }
+.control-buttons { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; }
+.secondary-button, .primary-button { min-height: 50px; border-radius: 13px; font-weight: 900; cursor: pointer; }
+.secondary-button { border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+.primary-button { border: 0; color: white; background: var(--accent); box-shadow: inset 0 -3px 0 rgba(0,0,0,.14); }
+.primary-button:hover { background: var(--accent-dark); }
+button:disabled { cursor: not-allowed; opacity: .38; }
+
+.result-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 15px;
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+}
+.result-card h2, .result-card p { margin: 0; }
+.result-card h2 { font: 800 20px Georgia, "Songti SC", serif; }
+.result-card p { margin-top: 4px; color: var(--muted); font-size: 13px; }
+.result-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; color: #187553; background: #d7f3e7; font-size: 22px; font-weight: 900; }
+.result-card.lost .result-icon { color: var(--accent-dark); background: #fce2d8; }
+.result-card .primary-button { min-height: 42px; padding: 0 18px; }
+
+.modal-backdrop { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 20px; background: rgba(31,29,24,.52); backdrop-filter: blur(5px); }
+.modal {
+  position: relative;
+  width: min(450px,100%);
+  padding: 30px;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: 0 30px 80px rgba(0,0,0,.24);
+}
+.modal h2 { margin: 0 0 12px; font: 800 32px Georgia, "Songti SC", serif; }
+.modal > p:not(.eyebrow):not(.tip) { color: var(--muted); line-height: 1.7; }
+.modal-close { position: absolute; top: 15px; right: 18px; border: 0; color: var(--muted); background: transparent; font-size: 27px; cursor: pointer; }
+.rule { display: flex; align-items: center; gap: 14px; padding: 13px 0; border-top: 1px solid var(--line); }
+.rule .pin { width: 14px; height: 14px; flex: 0 0 auto; }
+.rule strong, .rule small { display: block; }
+.rule small { margin-top: 3px; color: var(--muted); }
+.tip { padding: 12px; border-radius: 10px; color: #705e36; background: #fff4d7; font-size: 12px; line-height: 1.6; }
+.full-button { width: 100%; margin-top: 8px; }
+
+@media (max-width: 560px) {
+  .topbar { height: 62px; padding: 0 16px; }
+  .game-shell { width: min(100% - 20px,680px); padding-top: 28px; }
+  .intro > p:last-child { font-size: 13px; }
+  .secret-card { padding: 13px 14px; }
+  .secret-dots, .row-dots { gap: 8px; }
+  .dot, .secret-dot { width: 30px; height: 30px; }
+  .guess-row { grid-template-columns: 22px 1fr auto; padding: 8px 13px; }
+  .palette { gap: 8px; }
+  .result-card { grid-template-columns: auto 1fr; }
+  .result-card .primary-button { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
